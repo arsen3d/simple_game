@@ -1,0 +1,183 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1</storyId>
+    <title>First-Person Character Controller with Mouse Look</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/stories/1-1-first-person-character-controller-with-mouse-look.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>responsive first-person movement controls with mouse-driven camera control</iWant>
+    <soThat>I can navigate the arena smoothly and chase the ball with precise control</soThat>
+    <tasks>
+      - Task 1: Create Character Blueprint (AC: 1, 2, 3)
+      - Task 2: Implement WASD Movement (AC: 1, 3)
+      - Task 3: Implement Mouse Look (AC: 2, 5)
+      - Task 4: Configure Camera (AC: 2)
+      - Task 5: Implement Sprint Mechanic - Optional (AC: 4)
+      - Task 6: Testing and Validation (AC: All)
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    1. WASD Movement Implementation
+       - W key moves character forward relative to camera direction
+       - A key moves character left (strafe), S backward, D right
+       - Movement smooth and responsive with &lt; 16ms input latency
+
+    2. Mouse Look Camera Control
+       - Horizontal mouse movement controls yaw (left/right rotation)
+       - Vertical mouse movement controls pitch (up/down look)
+       - Camera rotation smooth with no stuttering or lag
+       - Mouse sensitivity is adjustable (default sensitivity value set)
+
+    3. Physics and Collision
+       - Character uses Unreal's Character Movement Component
+       - Smooth collision with walls and obstacles (no clipping)
+       - Character stays grounded on flat arena floor
+       - Movement speed set to appropriate value for gameplay (tunable parameter)
+
+    4. Sprint Mechanic (Optional for MVP)
+       - Hold Shift key for speed burst
+       - Sprint increases movement speed by 50-100%
+       - Visual/audio feedback for sprint state (optional)
+
+    5. Input Configuration
+       - Enhanced Input System (UE5) or legacy Input system (UE4) configured
+       - Input mappings set up for WASD, Mouse, Shift
+       - Mouse cursor locked/hidden during gameplay
+
+    6. Performance
+       - Controller maintains 60+ FPS target
+       - No input lag or stuttering during movement
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/GDD.md</path>
+        <title>Ball Chase - Game Design Document</title>
+        <section>Game Mechanics - Movement System</section>
+        <snippet>First-person WASD movement with standard FPS controls. Mouse look for camera control (yaw and pitch). Sprint mechanic: Hold Shift for short bursts of speed (optional stamina system). Smooth collision with walls and obstacles using Unreal's Character Movement Component.</snippet>
+      </doc>
+      <doc>
+        <path>docs/GDD.md</path>
+        <title>Ball Chase - Game Design Document</title>
+        <section>Controls and Input</section>
+        <snippet>PC (Keyboard + Mouse): W/A/S/D - Movement (forward/left/back/right), Mouse - Camera look (yaw/pitch), Shift - Sprint (optional). Input Handling: Enhanced Input System (UE5) or legacy Input system (UE4). Mouse sensitivity settings in options menu.</snippet>
+      </doc>
+      <doc>
+        <path>docs/GDD.md</path>
+        <title>Ball Chase - Game Design Document</title>
+        <section>Technical Specifications - Performance Requirements</section>
+        <snippet>Target Frame Rate: 60 FPS minimum. Resolution: 1920x1080 (scalable to 4K). Responsive input with &lt; 16ms input lag. Platform: Mid-range gaming PC (GTX 1060 equivalent or better).</snippet>
+      </doc>
+      <doc>
+        <path>docs/GDD.md</path>
+        <title>Ball Chase - Game Design Document</title>
+        <section>Platform-Specific Details</section>
+        <snippet>Engine: Unreal Engine 5 (or UE4 if hardware limited). Graphics API: DirectX 11/12. Input: Keyboard + Mouse (primary), Gamepad (optional). Settings: Graphics quality options, mouse sensitivity, audio volume.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <!-- No existing code artifacts - greenfield project. This is the first implementation story. -->
+    </code>
+    <dependencies>
+      <engine>
+        <name>Unreal Engine</name>
+        <version>5.x (or 4.x fallback)</version>
+        <components>
+          - Character Movement Component
+          - Enhanced Input System (UE5) or Legacy Input (UE4)
+          - Blueprint System
+          - Camera Component
+        </components>
+      </engine>
+      <assets>
+        - Unreal Engine Starter Content (materials, basic geometries)
+      </assets>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    - Use Unreal Engine's Character Movement Component (DO NOT create custom physics)
+    - Max Walk Speed: 300-500 units/second (tunable parameter, must balance with ball speed from later stories)
+    - Sprint Speed: 450-750 units/second (if sprint implemented)
+    - Input latency MUST be &lt; 16ms (critical performance requirement)
+    - Frame rate MUST maintain 60+ FPS at all times
+    - Camera pitch rotation MUST be clamped to prevent over-rotation (-89° to +89° typical)
+    - Mouse cursor MUST be hidden/locked during gameplay
+    - Follow standard FPS control conventions (WASD movement, mouse look)
+    - Expected Blueprint location: /Content/Blueprints/Characters/BP_PlayerCharacter.uasset
+    - Expected Input Assets location (UE5): /Content/Input/Actions/ and /Content/Input/IMC_Default.uasset
+    - Camera position at eye level: typically 60-80 units above character origin (Z=70 recommended)
+    - Camera FOV: 90-100 degrees (standard FPS feel)
+    - No camera lag or interpolation for immediate response
+    - Ground Friction: 8.0 (default, adjust for responsiveness)
+    - Braking Deceleration Walking: 2048 (default, adjust for snappier stops)
+  </constraints>
+
+  <interfaces>
+    <!-- No existing interfaces to reuse - this is the foundational story creating the player character -->
+    <note>This story creates the base player character Blueprint (BP_PlayerCharacter) that will be referenced by future stories</note>
+    <note>Input Actions/Mappings created here (MoveForward, MoveRight, Look, Sprint) will be the foundation for future input extensions</note>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Testing approach should focus on gameplay feel and performance validation rather than automated unit tests for Blueprints. Use Unreal Engine's Play-In-Editor (PIE) for rapid iteration testing. Performance profiling using UE's built-in profiler tools (stat fps, stat unit). Manual playtesting to verify responsiveness, smoothness, and control precision.
+    </standards>
+    <locations>
+      - Manual testing in Unreal Editor (Play-In-Editor)
+      - Create test arena map for validation: /Content/Maps/TestArena.umap
+      - Performance profiling via UE console commands (stat fps, stat unit, t.MaxFPS)
+    </locations>
+    <ideas>
+      <test id="AC1-movement">
+        - Test Idea: Create simple test arena with walls and obstacles
+        - Verify WASD movement in all four directions
+        - Test forward movement while camera is rotated (ensure relative to camera)
+        - Verify strafe movement (A/D) moves perpendicular to camera facing
+        - Measure input latency using frame timing tools
+      </test>
+      <test id="AC2-mouse-look">
+        - Test Idea: Mouse look rotation test
+        - Verify horizontal mouse movement rotates character yaw (left/right)
+        - Verify vertical mouse movement rotates camera pitch (up/down)
+        - Test pitch clamping at extremes (cannot look 360° vertically)
+        - Verify smoothness by rapid mouse movements (no stuttering)
+        - Test multiple mouse sensitivity values (0.5, 1.0, 2.0)
+      </test>
+      <test id="AC3-collision">
+        - Test Idea: Collision and physics validation
+        - Walk into walls and verify smooth collision (no clipping through)
+        - Walk along walls and verify smooth sliding behavior
+        - Verify character stays on floor (no floating or falling through)
+        - Test collision capsule size is appropriate for gameplay
+      </test>
+      <test id="AC4-sprint">
+        - Test Idea: Sprint mechanic validation (if implemented)
+        - Hold Shift and verify speed increase (should be 1.5-2.0x base speed)
+        - Release Shift and verify return to normal speed
+        - Measure actual speed increase using UE console commands
+      </test>
+      <test id="AC5-input-config">
+        - Test Idea: Input system validation
+        - Verify all key bindings work as expected (WASD, Mouse, Shift)
+        - Test mouse cursor is hidden during gameplay
+        - Verify input mappings are properly configured in project settings
+      </test>
+      <test id="AC6-performance">
+        - Test Idea: Performance benchmarking
+        - Use 'stat fps' console command to verify 60+ FPS
+        - Use 'stat unit' to measure frame time and input latency
+        - Verify input latency is &lt; 16ms (should be &lt; 1-2ms typical)
+        - Test on minimum spec hardware (GTX 1060 equivalent)
+      </test>
+    </ideas>
+  </tests>
+</story-context>

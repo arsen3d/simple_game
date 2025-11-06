@@ -1,6 +1,6 @@
 # Story 1.1: First-Person Character Controller with Mouse Look
 
-Status: drafted
+Status: ready-for-dev
 
 ## Story
 
@@ -152,7 +152,7 @@ so that **I can navigate the arena smoothly and chase the ball with precise cont
 
 ### Context Reference
 
-<!-- Path(s) to story context XML will be added here by context workflow -->
+- [1-1-first-person-character-controller-with-mouse-look.context.xml](1-1-first-person-character-controller-with-mouse-look.context.xml)
 
 ### Agent Model Used
 
