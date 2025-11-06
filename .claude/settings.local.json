@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(if not exist docs mkdir docs)"
+      "Bash(if not exist docs mkdir docs)",
+      "Bash(if not exist \"c:\\Users\\arsen\\repos\\simple_game\\docs\\stories\" mkdir \"c:\\Users\\arsen\\repos\\simple_game\\docs\\stories\")"
     ],
     "deny": [],
     "ask": []
